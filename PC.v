@@ -1,4 +1,4 @@
-`timescale 1ns/1ps // CHANGED: fixed `timsescale typo
+`timescale 1ns/1ps 
 module PC(
     input wire clk,
     input wire rst,
