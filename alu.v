@@ -16,12 +16,12 @@ module ALU(
         BR = 1'b0;                       
         if (opcode == 7'b1100011) begin
         case(fnct3 ) // BR 
-        3'b000 : BR = (S1==S2);                            // beq
-        3'b001 : BR = S1!=S2;                              // bne
-        3'b100 : BR = ($signed(S1) < $signed(S2));         // blt
-        3'b101 : BR = ($signed(S1) >= $signed(S2));        // bge, was unsigned (S1 < S2)
-        3'b110 : BR = (S1 <  S2);                          // bltu
-        3'b111:  BR = (S1 >= S2);                          // bgeu
+        3'b000 : BR = (S1==S2); // beq
+        3'b001 : BR = S1!=S2;  // bne
+        3'b100 : BR = ($signed(S1) < $signed(S2));  // blt
+        3'b101 : BR = ($signed(S1) >= $signed(S2)); // bge, was unsigned (S1 < S2)
+        3'b110 : BR = (S1 <  S2); // bltu
+        3'b111:  BR = (S1 >= S2); // bgeu
         default: BR = 1'b0;                           
         endcase
         end
@@ -31,7 +31,7 @@ module ALU(
     else 
     case(fnct3) 
         3'b000 : out = (is_r & funct7[5]) ? S1-S2 : S1+S2; 
-        3'b001 : out = S1<<S2[4:0]; // CHANGED: removed stray 'e'
+        3'b001 : out = S1<<S2[4:0]; 
         3'b010 : out = ($signed(S1)<$signed(S2))? 32'b1 : 32'b0;
         3'b011 : out=(S1<S2) ? 32'b1 : 32'b0;
         3'b100 : out = S1^S2;
@@ -39,6 +39,6 @@ module ALU(
                  else out=S1>>S2[4:0]; 
         3'b110 : out = S1|S2;
         3'b111 : out = S1&S2;
-    endcase // ADDED: missing endcase
-    end     // ADDED: missing end of always block
+    endcase 
+    end     
 endmodule
