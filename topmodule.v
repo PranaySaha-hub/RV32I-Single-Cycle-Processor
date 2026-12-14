@@ -17,14 +17,14 @@ module riscv_top(
     // blocks
     PC       pc_u (.clk(clk), .rst(rst), .immediate(imm), .opcode(opcode), .BR(BR),
                    .nextprgm(pc), .PCplus4(pc_plus4));
-    instrmem imem (.addr(pc), .instr(instr));                              // CHANGED: InstrMem -> instrmem
+    instrmem imem (.addr(pc), .instr(instr));                              
     IR       ir   (.instr(instr), .opcode(opcode), .rd(rd), .fct3(fct3),
                    .rs1(rs1), .rs2(rs2), .fct7(fct7));
-    immgen   immg (.instr(instr), .imm(imm));                              // CHANGED: ImmGen -> immgen
-    RegFile  rf   (.clk(clk), .we(RegWrite), .S1reg(rs1), .S2reg(rs2),     // check names
+    immgen   immg (.instr(instr), .imm(imm));                              
+    RegFile  rf   (.clk(clk), .we(RegWrite), .S1reg(rs1), .S2reg(rs2),     
                    .WBreg(rd), .WBvalue(wb_value), .S1val(S1val), .S2val(S2val));
-    ALUsrc   asrc (.S2val(S2val), .imm(imm), .opcode(opcode), .out(alu_b)); // check names
-    ALU      alu  (.clk(clk), .opcode(opcode), .fnct3(fct3), .funct7(fct7),  // CHANGED: match ALU ports
+    ALUsrc   asrc (.S2val(S2val), .imm(imm), .opcode(opcode), .out(alu_b));
+    ALU      alu  (.clk(clk), .opcode(opcode), .fnct3(fct3), .funct7(fct7),  
                    .S1(S1val), .S2(alu_b), .out(alu_out), .BR(BR));
     datamem  dmem (.clk(clk), .addr(alu_out), .we(MemWrite), .In(S2val),
                    .fct3(fct3), .out(mem_out));
