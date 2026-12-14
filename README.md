@@ -1,62 +1,68 @@
 # RV32I Single-Cycle RISC-V Processor
- 
-A single-cycle RISC-V (RV32I) processor written in Verilog. Every instruction finishes in one clock cycle.
- 
-## Datapath
-![image alt](https://github.com/PranaySaha-hub/RV32I-Single-Cycle-Processor/blob/d7bf930f3b18d78fafcf959b37b1822726179512/datapath.png)
 
- 
+A single-cycle RISC-V processor written in Verilog. It supports all 37 RV32I base instructions, and every instruction finishes in one clock cycle.
+
+![Datapath]
+
+
 ## Supported instructions
- 
-- **R-type:** add, sub, sll, slt, sltu, xor, srl, sra, or, and
-- **I-type:** addi, slti, sltiu, xori, ori, andi, slli, srli, srai
-- **Memory:** lw, sw
-- **Branches:** beq, bne, blt, bge, bltu, bgeu
-- **Jump:** jal
- 
+
+| Type | Instructions |
+| --- | --- |
+| R-type | add, sub, sll, slt, sltu, xor, srl, sra, or, and |
+| I-type ALU | addi, slti, sltiu, xori, ori, andi, slli, srli, srai |
+| Loads | lb, lh, lw, lbu, lhu |
+| Stores | sb, sh, sw |
+| Branches | beq, bne, blt, bge, bltu, bgeu |
+| Jumps | jal, jalr |
+| Upper immediate | lui, auipc |
+
+`fence`, `ecall` and `ebreak` are not implemented.
+
 ## Files
- 
+
 | File | Description |
 | --- | --- |
-| `topmodule.v` | Top level, connects all blocks |
-| `PC.v` | Program counter, PC + 4 and branch/jump target |
-| `instrmem.v` | Instruction memory, loaded from `prog.hex` |
-| `instructionregister.v` | Splits the instruction into its fields |
-| `immediategen.v` | Builds the 32-bit immediate (I, S, B, U, J) |
-| `registerfile.v` | 32 registers, x0 always 0 |
-| `ALUsrc.v` | Picks register or immediate for the ALU |
-| `alu.v` | ALU and branch compare |
-| `datamem.v` | Data memory |
-| `WBsel.v` | Picks what gets written back |
-| `riscv_tb.sv`, `tb_full.sv` | Testbenches |
-| `prog.hex`, `prog_full.hex` | Test programs |
- 
+| `rtl/topmodule.v` | Top level, connects all blocks |
+| `rtl/PC.v` | Program counter; next PC is PC + 4, PC + imm (branch, jal) or rs1 + imm (jalr) |
+| `rtl/instrmem.v` | Instruction memory, loaded from `prog.hex` |
+| `rtl/instructionregister.v` | Splits the instruction into its fields |
+| `rtl/immediategen.v` | Builds the 32-bit immediate (I, S, B, U, J) |
+| `rtl/registerfile.v` | 32 registers, x0 always 0 |
+| `rtl/ALUsrc.v` | Picks rs2 or the immediate for the ALU |
+| `rtl/alu.v` | ALU and branch compare |
+| `rtl/datamem.v` | Data memory with byte, half-word and word access |
+| `rtl/WBsel.v` | Picks what gets written to rd: ALU, memory, PC + 4 or PC + imm |
+| `tb/` | Testbenches |
+| `tests/` | Test programs (hex) |
+
 ## Run it
- 
+
+The instruction memory loads `prog.hex`, so copy the test you want to run first:
+
 ```bash
-iverilog -g2012 -o sim riscv_tb.sv topmodule.v PC.v instrmem.v instructionregister.v immediategen.v registerfile.v ALUsrc.v alu.v datamem.v WBsel.v
+cp tests/byte_half.hex prog.hex
+iverilog -g2012 -o sim tb/riscv_tb.sv rtl/*.v
 vvp sim
 ```
- 
-Expected output: `x1=5 x2=7 x3=12`
- 
-In Vivado, add the files as sources and run Behavioral Simulation.
- 
+
+In Vivado, add `rtl/` as design sources and `tb/` as simulation sources, put `prog.hex` in the simulation folder, and run Behavioral Simulation.
+
 ## Tests
- 
-- `prog.hex`: `addi` and `add`
-- `prog_full.hex`: 17 instructions covering arithmetic, shifts, `lw`/`sw`, branches (including a loop) and `jal`. Prints `ALL PASS` with `tb_full.sv`.
- 
+
+| Test | Covers | Expected |
+| --- | --- | --- |
+| `prog_full.hex` | arithmetic, shifts, lw/sw, branches (with a loop), jal | `ALL PASS` with `tb_full.sv` |
+| `upper_jump.hex` | lui, auipc, jalr (including an odd target) and a function call and return | `x1=12345678 x2=0000000c x3=00001010 x4=fffff000 x5=12345fff`, `pc=00000048` |
+| `byte_half.hex` | lb, lh, lbu, lhu, sb, sh | `x3=ffffffaa x4=000000aa x5=ffff8899 x6=00008899 x10=112211bb` |
+
 ## Future work
- 
-- [ ] jalr, lui, auipc
-- [ ] lb, lh, lbu, lhu, sb, sh
+
 - [ ] Official riscv-tests (rv32ui)
 - [ ] FPGA synthesis (LUTs, Fmax)
 - [ ] 5-stage pipeline
- 
+
 ## References
- 
+
 - Harris and Harris, *Digital Design and Computer Architecture: RISC-V Edition*
 - Patterson and Hennessy, *Computer Organization and Design: RISC-V Edition*
- 
