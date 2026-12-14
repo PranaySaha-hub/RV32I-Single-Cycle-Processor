@@ -2,7 +2,7 @@
 module PC(
     input wire clk,
     input wire rst,
-    input wire [31:0] immediate, // CHANGED: [11:0] -> [31:0]
+    input wire [31:0] immediate, 
     input wire [6:0]opcode,
     input wire BR,
     output reg [31:0] nextprgm,
@@ -14,9 +14,9 @@ module PC(
     wire take = (is_branch & BR) | is_jal;
     assign PCplus4 = nextprgm+4;
     always @(posedge clk) begin 
-        if(rst) // CHANGED: removed ':' syntax error
+        if(rst)
         nextprgm<=0;
-        else if(take) // PCselect // CHANGED: added else so reset wins
+        else if(take) 
             nextprgm<= nextprgm + immediate ; // target address
         else 
             nextprgm<= nextprgm+4; // normal next program
