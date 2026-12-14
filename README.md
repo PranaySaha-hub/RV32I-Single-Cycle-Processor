@@ -2,7 +2,8 @@
  
 A single-cycle RISC-V (RV32I) processor written in Verilog. Every instruction finishes in one clock cycle.
  
-![Datapath](docs/datapath.png)
+![Datapath]
+
 
  
 ## Supported instructions
