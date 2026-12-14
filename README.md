@@ -2,8 +2,8 @@
 
 A single-cycle RISC-V processor written in Verilog. It supports all 37 RV32I base instructions, and every instruction finishes in one clock cycle.
 
-![Datapath]
-
+## Datapath
+![image alt](https://github.com/PranaySaha-hub/RV32I-Single-Cycle-Processor/blob/e14be9560f6aa044a7a0e636317b4d4192a00114/datapath.png)
 
 ## Supported instructions
 
@@ -49,13 +49,15 @@ vvp sim
 In Vivado, add `rtl/` as design sources and `tb/` as simulation sources, put `prog.hex` in the simulation folder, and run Behavioral Simulation.
 
 ## Tests
-
-| Test | Covers | Expected |
+ 
+The design was tested in simulation with three programs, each loaded into `prog.hex` in turn:
+ 
+| Program | Covers | Result |
 | --- | --- | --- |
-| `prog_full.hex` | arithmetic, shifts, lw/sw, branches (with a loop), jal | `ALL PASS` with `tb_full.sv` |
-| `upper_jump.hex` | lui, auipc, jalr (including an odd target) and a function call and return | `x1=12345678 x2=0000000c x3=00001010 x4=fffff000 x5=12345fff`, `pc=00000048` |
-| `byte_half.hex` | lb, lh, lbu, lhu, sb, sh | `x3=ffffffaa x4=000000aa x5=ffff8899 x6=00008899 x10=112211bb` |
-
+| Base test | arithmetic, shifts, lw/sw, branches (with a loop), jal | all registers correct |
+| Upper/jump test | lui, auipc, jalr (including an odd target), a function call and return | all registers correct, ends at `pc=00000048` |
+| Byte/half test (current `prog.hex`) | lb, lh, lbu, lhu, sb, sh | `x3=ffffffaa x4=000000aa x5=ffff8899 x6=00008899 x10=112211bb` |
+ 
 ## Future work
 
 - [ ] Official riscv-tests (rv32ui)
