@@ -5,6 +5,6 @@ module instrmem(
 );
     reg [31:0] mem [0:255];
 
-    initial $readmemh("C:/Users/Pranay/SingleCycleRISCVProcessor/SingleCycleRISCVProcessor.srcs/sources_1/new/prog.hex",mem); // CHANGED: full path
-    assign instr=mem[addr[31:2]]; // CHANGED: word address (was mem[addr])
+    initial $readmemh("C:/Users/Pranay/SingleCycleRISCVProcessor/SingleCycleRISCVProcessor.srcs/sources_1/new/prog.hex",mem);
+    assign instr=mem[addr[31:2]]; 
 endmodule

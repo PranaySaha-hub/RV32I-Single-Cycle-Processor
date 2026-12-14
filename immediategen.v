@@ -13,6 +13,7 @@ module immgen(
             7'b1101111 : imm = {{11{instr[31]}}, instr[31], instr[19:12], instr[20], instr[30:21], 1'b0}; // J-type
             7'b0110111 : imm = {instr[31:12], 12'b0}; // U-type
             7'b0010111 : imm = {instr[31:12], 12'b0}; // U-type
+            7'b1100111 : imm = {{20{instr[31]}}, instr[31:20]}; // I-type (jalr)  
             default : imm = 32'b0;
         endcase
     end
