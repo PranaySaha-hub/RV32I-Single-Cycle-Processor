@@ -3,7 +3,7 @@
 //  - loads <test>.hex into instruction memory and <test>.data.hex into data memory
 //  - runs until the end marker (jal x0, 0 = 0000006f, the pass/fail loop)
 //  - gp (x3) = 1 -> PASS, gp = (n << 1) | 1 -> FAIL in test case n
-// Usage: vvp sim_rv32ui +TEST=rv32ui/build/add
+// Usage: +TEST=rv32ui/add   loads add.hex (code) and add.data (initial data memory)  
 module tb_rv32ui;
   reg clk = 0, rst = 1;
   riscv_top uut (.clk(clk), .rst(rst));
