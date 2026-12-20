@@ -1,6 +1,6 @@
 `timescale 1ns/1ps
 // Testbench for the riscv-tests rv32ui suite
-//  - loads <test>.hex into instruction memory and <test>.data.hex into data memory
+//  - loads <test>.hex into instruction memory and <test>.data into data memory
 //  - runs until the end marker (jal x0, 0 = 0000006f, the pass/fail loop)
 //  - gp (x3) = 1 -> PASS, gp = (n << 1) | 1 -> FAIL in test case n
 // Usage: +TEST=rv32ui/add   loads add.hex (code) and add.data (initial data memory)  
@@ -23,7 +23,7 @@ module tb_rv32ui;
     #1;                                              // after instrmem's own $readmemh
     for (i = 0; i < 1024; i = i + 1) uut.imem.mem[i] = 0;
     $readmemh({test, ".hex"},      uut.imem.mem);
-    $readmemh({test, ".data.hex"}, uut.dmem.mem);
+    $readmemh({test, ".data"}, uut.dmem.mem);
 
     repeat (3) @(posedge clk);
     #1 rst = 0;
